@@ -9,43 +9,35 @@ interface SectionHeadingProps {
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
-  /** Render the eyebrow as a pill with a pulsing dot. */
-  pill?: boolean;
   className?: string;
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-  pill = false,
-  className,
-}: SectionHeadingProps) {
+/** Eyebrow label, bold headline and a short grey lead paragraph. */
+export function SectionHeading({ eyebrow, title, description, align = "left", className }: SectionHeadingProps) {
   const centered = align === "center";
 
   return (
     <div className={cn("max-w-3xl", centered && "mx-auto text-center", className)}>
       <Reveal>
-        {pill ? (
-          <span className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/5 px-4 py-1.5">
-            <span className="size-1.5 animate-pulse-soft rounded-full bg-cyan-400 shadow-[0_0_10px] shadow-cyan-400" />
-            {eyebrow}
-          </span>
-        ) : (
-          <p className="eyebrow">{eyebrow}</p>
-        )}
+        <p className="eyebrow">{eyebrow}</p>
       </Reveal>
 
       <Reveal delay={0.08}>
-        <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
+        <h2 className="mt-6 text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[1.06] font-bold tracking-[-0.025em] text-balance text-fg">
           {title}
         </h2>
       </Reveal>
 
       {description && (
         <Reveal delay={0.16}>
-          <p className="mt-5 text-base leading-relaxed text-pretty text-muted md:text-lg">{description}</p>
+          <p
+            className={cn(
+              "mt-5 max-w-[46ch] text-[1.0625rem] leading-[1.7] text-pretty text-muted",
+              centered && "mx-auto",
+            )}
+          >
+            {description}
+          </p>
         </Reveal>
       )}
     </div>

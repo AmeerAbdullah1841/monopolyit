@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, CircleCheck, LoaderCircle } from "lucide-react";
+import { ChevronDown, CircleCheck, LoaderCircle } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useActionState } from "react";
 
@@ -20,7 +20,7 @@ export function ContactForm() {
   const values = state.values ?? {};
 
   return (
-    <div className="surface relative overflow-hidden rounded-3xl p-7 md:p-9">
+    <div className="surface relative overflow-hidden rounded-lg p-7 shadow-card md:p-9">
       <AnimatePresence mode="wait" initial={false}>
         {state.status === "success" ? (
           <motion.div
@@ -35,11 +35,11 @@ export function ContactForm() {
               initial={{ scale: 0, rotate: -45 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.1 }}
-              className="flex size-16 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-400/10 shadow-[0_0_40px_-6px] shadow-cyan-400/60"
+              className="flex size-16 items-center justify-center rounded-full border border-brand-400/40 bg-brand-50"
             >
-              <CircleCheck className="size-8 text-cyan-400" />
+              <CircleCheck className="size-8 text-brand-500" />
             </motion.span>
-            <h3 className="mt-6 text-2xl font-semibold text-white">Message received</h3>
+            <h3 className="mt-6 text-2xl font-bold text-fg">Message received</h3>
             <p className="mt-3 max-w-sm text-muted">{state.message}</p>
           </motion.div>
         ) : (
@@ -111,9 +111,9 @@ export function ContactForm() {
 
             <div className="mt-2 flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-subtle" aria-live="polite">
-                {state.status === "error" ? <span className="text-red-300">{state.message}</span> : "We reply within one business day."}
+                {state.status === "error" ? <span className="text-red-600">{state.message}</span> : "We reply within one business day."}
               </p>
-              <Button type="submit" disabled={pending} className="min-w-44">
+              <Button type="submit" disabled={pending} arrow={!pending} className={pending ? "min-w-48" : "min-w-48 justify-between"}>
                 <AnimatePresence mode="wait" initial={false}>
                   {pending ? (
                     <motion.span key="pending" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2">
@@ -121,7 +121,7 @@ export function ContactForm() {
                     </motion.span>
                   ) : (
                     <motion.span key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2">
-                      Send message <ArrowRight className="size-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                      Send message
                     </motion.span>
                   )}
                 </AnimatePresence>

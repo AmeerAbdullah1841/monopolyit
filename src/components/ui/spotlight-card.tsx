@@ -5,16 +5,17 @@ import { useRef, type ComponentProps, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 
 type SpotlightCardProps = ComponentProps<"div"> & {
-  /** CSS color of the glow that follows the pointer. */
+  /** CSS color of the soft glow that follows the pointer. */
   glow?: string;
 };
 
 /**
- * Card surface with a radial highlight that tracks the pointer. Position is
- * written to CSS variables so hovering never triggers a React re-render.
+ * White card that lifts on hover, with a faint highlight that tracks the
+ * pointer. Position is written to CSS variables so hovering never triggers a
+ * React re-render.
  */
 export function SpotlightCard({
-  glow = "rgb(95 208 234 / 0.14)",
+  glow = "rgb(91 127 220 / 0.08)",
   className,
   children,
   onPointerMove,
@@ -37,7 +38,7 @@ export function SpotlightCard({
       ref={ref}
       onPointerMove={handleMove}
       className={cn(
-        "surface group/card relative isolate overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1",
+        "surface group/card relative isolate overflow-hidden rounded-lg transition-[transform,box-shadow,border-color,background-color,color] duration-300 ease-[cubic-bezier(.2,.7,.3,1)] hover:-translate-y-1.5 hover:border-brand-400 hover:shadow-card",
         className,
       )}
       {...rest}

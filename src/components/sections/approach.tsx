@@ -16,11 +16,10 @@ export function Approach() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
 
   return (
-    <section id="approach" className="relative py-24 md:py-32">
+    <section id="approach" className="section-pad relative border-y border-line bg-paper">
       <div className="container-page">
         <SectionHeading
           align="center"
-          pill
           eyebrow="Delivery approach"
           title="How we engage with clarity"
           description="A straight-line path from first call to steady delivery—no mystery phases, no black-box hiring."
@@ -32,7 +31,7 @@ export function Approach() {
           <motion.div
             aria-hidden
             style={{ scaleY: progress }}
-            className="absolute top-0 bottom-0 left-4 w-px origin-top bg-gradient-to-b from-cyan-400 via-cyan-300 to-gold-400 shadow-[0_0_12px] shadow-cyan-400/60 md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-4 w-px origin-top bg-gradient-to-b from-brand-500 to-sky-400 md:left-1/2 md:-translate-x-1/2"
           />
 
           {phases.map((phase, i) => (
@@ -43,6 +42,9 @@ export function Approach() {
     </section>
   );
 }
+
+/** Smooth colour change for the card contents when the card flips on hover. */
+const fade = "transition-colors duration-300";
 
 function PhaseRow({ phase, index }: { phase: Phase; index: number }) {
   const ref = useRef<HTMLLIElement>(null);
@@ -60,18 +62,18 @@ function PhaseRow({ phase, index }: { phase: Phase; index: number }) {
         <span
           className={cn(
             "absolute inset-0 rounded-full border transition-all duration-700",
-            inView ? "scale-100 border-cyan-400 bg-ink-900 shadow-[0_0_16px] shadow-cyan-400/70" : "scale-75 border-line-strong bg-ink-900",
+            inView ? "scale-100 border-brand-500 bg-white shadow-[0_0_0_4px] shadow-brand-400/20" : "scale-75 border-line-strong bg-white",
           )}
         />
         <span
           className={cn(
-            "relative size-1.5 rounded-full bg-gold-400 transition-transform duration-500",
+            "relative size-1.5 rounded-full bg-sky-400 transition-transform duration-500",
             inView ? "scale-100" : "scale-0",
           )}
         />
         {inView && !reduce && (
           <motion.span
-            className="absolute inset-0 rounded-full border border-cyan-400"
+            className="absolute inset-0 rounded-full border border-brand-400"
             initial={{ scale: 1, opacity: 0.8 }}
             animate={{ scale: 2.6, opacity: 0 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
@@ -86,30 +88,54 @@ function PhaseRow({ phase, index }: { phase: Phase; index: number }) {
         transition={{ duration: 0.9, ease: EASE_OUT }}
         className={cn(onRight && "md:col-start-2", "md:py-8")}
       >
-        <SpotlightCard className="p-7 md:p-9">
-          <span className="inline-flex rounded-full border border-cyan-400/30 px-3.5 py-1 font-mono text-xs tracking-[0.25em] text-cyan-400">
+        {/* White at rest; flips to the dark navy look with light-blue accents on hover. */}
+        <SpotlightCard
+          glow="rgb(59 188 216 / 0.16)"
+          className="p-7 hover:scale-[1.02] hover:border-ink-900 hover:bg-ink-900 hover:shadow-card-lg md:p-9"
+        >
+          <span
+            className={cn(
+              fade,
+              "inline-flex rounded-full border border-brand-400/40 bg-brand-50 px-3.5 py-1 font-mono text-xs tracking-[0.25em] text-brand-600",
+              "group-hover/card:border-sky-400/40 group-hover/card:bg-sky-400/10 group-hover/card:text-sky-300",
+            )}
+          >
             PHASE {String(index + 1).padStart(2, "0")}
           </span>
-          <h3 className="mt-5 text-2xl font-semibold text-white">{phase.title}</h3>
-          <p className="mt-4 leading-relaxed text-muted">{phase.description}</p>
+          <h3 className={cn(fade, "mt-5 text-2xl font-bold tracking-[-0.02em] text-fg group-hover/card:text-white")}>
+            {phase.title}
+          </h3>
+          <p className={cn(fade, "mt-4 leading-relaxed text-muted group-hover/card:text-white/70")}>{phase.description}</p>
 
-          <p className="mt-6 flex items-center gap-2 text-sm text-fg">
-            <Clock className="size-4 text-cyan-400" aria-hidden />
-            Duration: <span className="text-cyan-400">{phase.duration}</span>
+          <p className={cn(fade, "mt-6 flex items-center gap-2 text-sm text-fg group-hover/card:text-white")}>
+            <Clock className={cn(fade, "size-4 text-brand-500 group-hover/card:text-sky-300")} aria-hidden />
+            Duration:{" "}
+            <span className={cn(fade, "font-semibold text-brand-600 group-hover/card:text-sky-300")}>{phase.duration}</span>
           </p>
 
-          <p className="eyebrow mt-7 !text-[0.7rem]">Key deliverables</p>
+          <p className={cn(fade, "mt-7 text-[0.7rem] font-bold tracking-[0.2em] text-subtle uppercase group-hover/card:text-white/50")}>
+            Key deliverables
+          </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {phase.deliverables.map((d) => (
-              <li key={d} className="rounded-full border border-line-strong px-3.5 py-1.5 text-xs text-fg/90">
+              <li
+                key={d}
+                className={cn(
+                  fade,
+                  "rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs text-fg/85",
+                  "group-hover/card:border-white/15 group-hover/card:bg-white/5 group-hover/card:text-white/85",
+                )}
+              >
                 {d}
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 flex items-baseline gap-3 border-t border-line pt-6">
-            <span className="text-4xl font-semibold tracking-tight text-cyan-400">{phase.metric.value}</span>
-            <span className="text-sm text-muted">{phase.metric.label}</span>
+          <div className={cn(fade, "mt-8 flex items-baseline gap-3 border-t border-line pt-6 group-hover/card:border-white/10")}>
+            <span className={cn(fade, "text-4xl font-bold tracking-[-0.03em] text-brand-600 group-hover/card:text-sky-300")}>
+              {phase.metric.value}
+            </span>
+            <span className={cn(fade, "text-sm text-muted group-hover/card:text-white/60")}>{phase.metric.label}</span>
           </div>
         </SpotlightCard>
       </motion.div>

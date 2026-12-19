@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const inputStyles =
-  "w-full rounded-xl border bg-ink-900/60 px-4 py-3 text-sm text-fg placeholder:text-subtle transition-[border-color,box-shadow,background-color] duration-300 outline-none hover:border-line-strong focus:border-cyan-400/60 focus:bg-ink-900 focus:shadow-[0_0_0_4px] focus:shadow-cyan-400/10";
+  "w-full rounded-md border bg-white px-4 py-3 text-[0.95rem] text-fg placeholder:text-subtle transition-[border-color,box-shadow] duration-300 outline-none hover:border-line-strong focus:border-brand-500 focus:shadow-[0_0_0_4px] focus:shadow-brand-400/15";
 
 interface FieldProps {
   id: string;
@@ -22,7 +22,7 @@ export function Field({ id, label, error, optional, children }: FieldProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="flex items-baseline justify-between text-sm font-medium text-fg">
+      <label htmlFor={id} className="flex items-baseline justify-between text-sm font-semibold text-fg">
         {label}
         {optional && <span className="text-xs font-normal text-subtle">Optional</span>}
       </label>
@@ -30,7 +30,7 @@ export function Field({ id, label, error, optional, children }: FieldProps) {
         id,
         "aria-invalid": error ? true : undefined,
         "aria-describedby": error ? errorId : undefined,
-        className: cn(inputStyles, error ? "border-red-400/60" : "border-line"),
+        className: cn(inputStyles, error ? "border-red-500" : "border-line"),
       })}
       <AnimatePresence initial={false}>
         {error && (
@@ -40,7 +40,7 @@ export function Field({ id, label, error, optional, children }: FieldProps) {
             initial={{ opacity: 0, height: 0, y: -4 }}
             animate={{ opacity: 1, height: "auto", y: 0 }}
             exit={{ opacity: 0, height: 0, y: -4 }}
-            className="text-xs text-red-300"
+            className="text-xs text-red-600"
           >
             {error}
           </motion.p>

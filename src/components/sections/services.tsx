@@ -25,7 +25,7 @@ export function Services() {
   const visible = filter === "all" ? services : services.filter((s) => s.practice === filter);
 
   return (
-    <section id="services" className="relative py-24 md:py-32">
+    <section id="services" className="section-pad relative border-b border-line bg-paper">
       <div className="container-page">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -35,7 +35,7 @@ export function Services() {
           />
 
           <Reveal delay={0.2}>
-            <div role="group" aria-label="Filter services" className="surface inline-flex rounded-full p-1">
+            <div role="group" aria-label="Filter services" className="surface inline-flex rounded-full p-1 shadow-sm">
               {filters.map((f) => (
                 <button
                   key={f.id}
@@ -44,11 +44,11 @@ export function Services() {
                   onClick={() => setFilter(f.id)}
                   className={cn(
                     "relative isolate rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-                    filter === f.id ? "text-ink-950" : "text-muted hover:text-white",
+                    filter === f.id ? "text-white" : "text-muted hover:text-fg",
                   )}
                 >
                   {filter === f.id && (
-                    <motion.span layoutId="service-filter" transition={spring} className="absolute inset-0 -z-10 rounded-full bg-cyan-400" />
+                    <motion.span layoutId="service-filter" transition={spring} className="absolute inset-0 -z-10 rounded-full bg-ink-900" />
                   )}
                   {f.label}
                 </button>
@@ -58,7 +58,7 @@ export function Services() {
         </div>
 
         <LayoutGroup>
-          <motion.ul layout className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <motion.ul layout className="mt-14 grid gap-[clamp(1rem,2vw,1.5rem)] md:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((service, i) => (
                 <motion.li
@@ -82,32 +82,44 @@ export function Services() {
   );
 }
 
+/** White card that flips to navy on hover, like a spotlight on the chosen service. */
 function ServiceCard({ service }: { service: (typeof services)[number] }) {
   const isStaffing = service.practice === "staffing";
 
   return (
     <SpotlightCard
-      glow={isStaffing ? "rgb(240 199 94 / 0.10)" : undefined}
-      className="flex h-full flex-col p-7"
+      glow="rgb(59 188 216 / 0.14)"
+      className="flex h-full flex-col p-[clamp(1.6rem,2.8vw,2.1rem)] hover:scale-[1.02] hover:border-ink-900 hover:bg-ink-900 hover:text-white hover:shadow-card-lg"
     >
       <div className="flex items-start justify-between">
-        <IconBadge icon={service.icon} accent={isStaffing ? "gold" : "cyan"} />
+        <IconBadge
+          icon={service.icon}
+          accent={isStaffing ? "sky" : "brand"}
+          className="group-hover/card:border-white/20 group-hover/card:bg-white/10 group-hover/card:text-sky-300"
+        />
         <span
           className={cn(
-            "rounded-full border px-3 py-1 text-[0.65rem] font-semibold tracking-[0.2em] uppercase",
-            isStaffing ? "border-gold-400/25 text-gold-400/90" : "border-cyan-400/25 text-cyan-400/90",
+            "rounded-full border px-3 py-1 text-[0.65rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300 group-hover/card:border-white/20 group-hover/card:text-white/80",
+            isStaffing ? "border-sky-400/40 text-sky-700" : "border-brand-400/40 text-brand-600",
           )}
         >
           {service.practice}
         </span>
       </div>
 
-      <h3 className="mt-7 text-xl font-semibold text-white">{service.title}</h3>
-      <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">{service.description}</p>
+      <h3 className="mt-7 text-[1.3rem] font-bold tracking-[-0.014em] text-fg transition-colors duration-300 group-hover/card:text-white">
+        {service.title}
+      </h3>
+      <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted transition-colors duration-300 group-hover/card:text-white/70">
+        {service.description}
+      </p>
 
       <ul className="mt-6 flex flex-wrap gap-2">
         {service.highlights.map((h) => (
-          <li key={h} className="rounded-full border border-line bg-ink-900/50 px-3 py-1 text-xs text-fg/80">
+          <li
+            key={h}
+            className="rounded-full border border-line bg-paper px-3 py-1 text-xs text-fg/80 transition-colors duration-300 group-hover/card:border-white/15 group-hover/card:bg-white/5 group-hover/card:text-white/80"
+          >
             {h}
           </li>
         ))}
@@ -115,7 +127,7 @@ function ServiceCard({ service }: { service: (typeof services)[number] }) {
 
       <a
         href="#contact"
-        className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+        className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors group-hover/card:text-sky-300"
       >
         Discuss this service
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />

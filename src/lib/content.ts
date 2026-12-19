@@ -248,7 +248,7 @@ export interface PrincipleCard {
   title: string;
   description: string;
   icon: LucideIcon;
-  accent: "cyan" | "gold";
+  accent: "brand" | "sky";
   points: string[];
 }
 
@@ -258,7 +258,7 @@ export const principles: PrincipleCard[] = [
     description:
       "Give growing organisations access to senior technology expertise and proven talent—without the overhead, delays, or guesswork of traditional hiring.",
     icon: ListChecks,
-    accent: "cyan",
+    accent: "brand",
     points: [
       "Transparent pricing—rates, margins, and timelines spelled out early.",
       "Every candidate screened by an engineer, not a keyword filter.",
@@ -270,7 +270,7 @@ export const principles: PrincipleCard[] = [
     description:
       "Be the partner you call first—because the people we place and the plans we write keep delivering long after the engagement ends.",
     icon: Crosshair,
-    accent: "gold",
+    accent: "sky",
     points: [
       "Placements that last: measured by retention, not just fills.",
       "Knowledge transfer built into every consulting engagement.",

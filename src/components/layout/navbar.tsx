@@ -3,6 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { ButtonLink } from "@/components/ui/button";
@@ -18,6 +19,9 @@ export function Navbar() {
   const active = useActiveSection(sectionIds);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Over the dark hero at the top of the home page the bar is see-through with
+  // white text; everywhere else it is a solid white bar.
+  const overHero = usePathname() === "/" && !scrolled && !open;
 
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
@@ -42,16 +46,16 @@ export function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: EASE_OUT }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500",
-        scrolled || open
-          ? "border-line bg-ink-900/75 backdrop-blur-xl backdrop-saturate-150"
-          : "border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+        overHero
+          ? "border-white/10 bg-transparent"
+          : "border-line bg-white/95 shadow-[0_1px_24px_rgb(11_21_38/0.07)] backdrop-blur-md",
       )}
     >
       <nav aria-label="Primary" className="container-page flex h-[4.5rem] items-center justify-between gap-6">
-        <Logo priority />
+        <Logo priority tone={overHero ? "dark" : "light"} />
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => {
             const isActive = active === item.id;
             return (
@@ -60,15 +64,18 @@ export function Navbar() {
                   href={`/#${item.id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative isolate block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-                    isActive ? "text-white" : "text-muted hover:text-white",
+                    "relative block py-1.5 text-[0.95rem] font-medium transition-colors duration-300",
+                    overHero
+                      ? isActive ? "text-white" : "text-white/75 hover:text-white"
+                      : isActive ? "text-fg" : "text-muted hover:text-fg",
                   )}
                 >
+                  {/* Blue underline slides between links as the active section changes. */}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-pill"
+                      layoutId="nav-underline"
                       transition={spring}
-                      className="absolute inset-0 -z-10 rounded-full border border-cyan-400/30 bg-cyan-400/[0.08] shadow-[0_0_20px_-6px] shadow-cyan-400/50"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-brand-400"
                     />
                   )}
                   {item.label}
@@ -79,7 +86,11 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <ButtonLink href="/#contact" variant="outline" className="hidden px-5 py-2.5 sm:inline-flex">
+          <ButtonLink
+            href="/#contact"
+            variant={overHero ? "light" : "primary"}
+            className="hidden px-5 py-2.5 text-sm hover:translate-y-0 sm:inline-flex"
+          >
             Book a consult
           </ButtonLink>
           <button
@@ -88,7 +99,10 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-line text-fg transition-colors hover:border-cyan-400/50 lg:hidden"
+            className={cn(
+              "inline-flex size-10 items-center justify-center rounded-full border transition-colors lg:hidden",
+              overHero ? "border-white/25 text-white hover:border-white/60" : "border-line text-fg hover:border-brand-400",
+            )}
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -130,8 +144,8 @@ export function Navbar() {
                     href={`/#${item.id}`}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "block rounded-xl px-4 py-3 text-lg font-medium transition-colors",
-                      active === item.id ? "bg-cyan-400/[0.08] text-white" : "text-muted hover:text-white",
+                      "block rounded-md px-4 py-3 text-lg font-medium transition-colors",
+                      active === item.id ? "bg-brand-50 text-brand-600" : "text-muted hover:bg-paper hover:text-fg",
                     )}
                   >
                     {item.label}
@@ -139,7 +153,7 @@ export function Navbar() {
                 </motion.li>
               ))}
               <motion.li variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }} className="pt-4">
-                <ButtonLink href="/#contact" onClick={() => setOpen(false)} className="w-full">
+                <ButtonLink href="/#contact" onClick={() => setOpen(false)} arrow className="w-full justify-between">
                   Book a consult
                 </ButtonLink>
               </motion.li>
@@ -151,7 +165,7 @@ export function Navbar() {
       <motion.div
         aria-hidden
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-cyan-400 via-cyan-300 to-gold-400"
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-brand-500 to-sky-400"
       />
     </motion.header>
   );

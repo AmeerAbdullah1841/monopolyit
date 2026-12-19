@@ -4,20 +4,21 @@ import { cn } from "@/lib/utils";
 
 interface IconBadgeProps {
   icon: LucideIcon;
-  accent?: "cyan" | "gold";
+  accent?: "brand" | "sky";
   shape?: "square" | "circle";
   className?: string;
 }
 
-export function IconBadge({ icon: Icon, accent = "cyan", shape = "square", className }: IconBadgeProps) {
+/** Tinted square (or circle) holding an icon. */
+export function IconBadge({ icon: Icon, accent = "brand", shape = "square", className }: IconBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex size-12 shrink-0 items-center justify-center border transition-[box-shadow,border-color] duration-500",
-        shape === "circle" ? "rounded-full" : "rounded-xl",
-        accent === "cyan"
-          ? "border-cyan-400/30 bg-cyan-400/[0.07] text-cyan-400 group-hover/card:border-cyan-400/60 group-hover/card:shadow-[0_0_24px_-4px] group-hover/card:shadow-cyan-400/50"
-          : "border-gold-400/30 bg-gold-400/[0.07] text-gold-400 group-hover/card:border-gold-400/60 group-hover/card:shadow-[0_0_24px_-4px] group-hover/card:shadow-gold-400/50",
+        "inline-flex size-12 shrink-0 items-center justify-center border transition-colors duration-300",
+        shape === "circle" ? "rounded-full" : "rounded-md",
+        accent === "brand"
+          ? "border-brand-400/35 bg-brand-400/10 text-brand-600"
+          : "border-sky-400/40 bg-sky-400/10 text-sky-700",
         className,
       )}
     >

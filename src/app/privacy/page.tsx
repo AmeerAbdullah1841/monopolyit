@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <p>To respond to enquiries, match candidates to roles, and send updates you have opted into. We never sell your data.</p>
       <h2>Contact</h2>
       <p>
-        Questions? Email <a className="text-cyan-400 hover:text-cyan-300" href={`mailto:${site.email}`}>{site.email}</a>.
+        Questions? Email <a className="font-medium text-brand-600 hover:text-brand-700" href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
     </LegalPage>
   );

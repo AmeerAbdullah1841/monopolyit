@@ -5,16 +5,15 @@ import { stats } from "@/lib/content";
 
 export function Stats() {
   return (
-    <section aria-label="Results in numbers" className="relative border-y border-line bg-ink-950/40 py-16 md:py-20">
-      <div aria-hidden className="bg-grid mask-fade-y absolute inset-0 opacity-50" />
+    <section aria-label="Results in numbers" className="relative border-b border-line bg-white py-16 md:py-20">
       <Stagger className="container-page relative grid grid-cols-2 gap-10 lg:grid-cols-4">
         {stats.map((stat) => (
-          <StaggerItem key={stat.label} className="group/card">
-            <IconBadge icon={stat.icon} shape="circle" />
+          <StaggerItem key={stat.label} className="border-l-2 border-brand-400 pl-5">
+            <IconBadge icon={stat.icon} shape="circle" className="size-10" />
             <Counter
               value={stat.value}
               suffix={stat.suffix}
-              className="mt-6 block text-4xl font-semibold tracking-tight text-cyan-400 md:text-5xl"
+              className="mt-5 block text-4xl font-bold tracking-[-0.03em] text-fg md:text-5xl"
             />
             <p className="mt-2 text-sm text-muted md:text-base">{stat.label}</p>
           </StaggerItem>
