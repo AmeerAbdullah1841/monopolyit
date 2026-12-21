@@ -1,14 +1,17 @@
 import {
   BadgeCheck,
+  BrainCircuit,
   BriefcaseBusiness,
   Building2,
   ChartNoAxesCombined,
   Cloud,
   Compass,
   Crosshair,
+  GraduationCap,
   Handshake,
   Layers,
   ListChecks,
+  Rocket,
   ShieldCheck,
   UserCheck,
   UsersRound,
@@ -53,6 +56,30 @@ export const services: Service[] = [
     icon: ShieldCheck,
     practice: "consulting",
     highlights: ["SOC 2", "ISO 27001", "Secure SDLC"],
+  },
+  {
+    title: "AI engineering",
+    description:
+      "Production-grade AI, not demos: LLM features, RAG over your own data, and agents wired into your systems, with evaluations, guardrails, and cost controls built in.",
+    icon: BrainCircuit,
+    practice: "consulting",
+    highlights: ["LLM apps & RAG", "AI agents", "Evals & guardrails"],
+  },
+  {
+    title: "Product development",
+    description:
+      "From discovery to launch: we design, build, and ship web and mobile products in short releases, so you see working software every sprint instead of a status report.",
+    icon: Rocket,
+    practice: "consulting",
+    highlights: ["MVPs", "Web & mobile apps", "UX design"],
+  },
+  {
+    title: "University accreditation",
+    description:
+      "We guide colleges and universities through state program approvals and NSA Centers of Academic Excellence (CAE) designation, from curriculum mapping to a submission-ready application.",
+    icon: GraduationCap,
+    practice: "consulting",
+    highlights: ["NSA CAE-CD / CO / R", "State approvals", "Curriculum mapping"],
   },
   {
     title: "Staff augmentation",
@@ -291,6 +318,9 @@ export const whyUs = [
 
 export const contactInterests = [
   "IT consulting",
+  "AI engineering",
+  "Product development",
+  "University accreditation",
   "Staff augmentation",
   "Dedicated team",
   "Direct hire",

@@ -10,6 +10,9 @@ const columns = [
     title: "Services",
     links: [
       { label: "IT consulting", href: "/#services" },
+      { label: "AI engineering", href: "/#services" },
+      { label: "Product development", href: "/#services" },
+      { label: "University accreditation", href: "/#services" },
       { label: "Staff augmentation", href: "/#staffing" },
       { label: "Dedicated teams", href: "/#staffing" },
       { label: "Direct hire", href: "/#staffing" },

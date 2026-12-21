@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cabin, JetBrains_Mono } from "next/font/google";
 
+import { HelpDesk } from "@/components/chat/help-desk";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { site } from "@/lib/site";
@@ -17,7 +18,18 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  keywords: ["IT consulting", "IT staffing", "staff augmentation", "dedicated teams", "direct hire", "cloud consulting"],
+  keywords: [
+    "IT consulting",
+    "IT staffing",
+    "staff augmentation",
+    "dedicated teams",
+    "direct hire",
+    "cloud consulting",
+    "AI engineering",
+    "product development",
+    "university accreditation",
+    "NSA CAE designation",
+  ],
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -46,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <HelpDesk />
       </body>
     </html>
   );

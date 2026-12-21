@@ -41,3 +41,12 @@ src/
 ## Animation notes
 
 All motion respects `prefers-reduced-motion`. Pointer-driven effects (spotlight cards, magnetic buttons, emblem tilt) write to CSS variables / motion values so they never re-render React.
+
+## AI help desk
+
+A floating chat (bottom-right on every page) answers visitor questions about the company using Claude.
+
+- Widget: `src/components/chat/help-desk.tsx`; API route: `src/app/api/chat/route.ts`
+- What it knows: `src/lib/help-desk/knowledge.ts`, built from `src/lib/content.ts` and `src/lib/site.ts`. Add extra facts (hours, FAQs) to `extraFacts` there.
+- Setup: set `ANTHROPIC_API_KEY` in `.env.local` for local dev and in the Vercel project's environment variables for production. Without it the chat replies with the contact email and phone.
+- Abuse guard: 20 messages per IP per 10 minutes, 20 turns of history, 2,000 characters per message.
