@@ -1,4 +1,4 @@
-import { engagementModels, jobs, phases, principles, roles, services, technologies } from "@/lib/content";
+import { campusFeatures, engagementModels, jobs, lmsServices, phases, principles, roles, services, technologies } from "@/lib/content";
 import { site } from "@/lib/site";
 
 /**
@@ -31,6 +31,13 @@ Contact form: the "Contact" section of the website (#contact).
 ${services
   .map((s) => `## ${s.title} (${s.practice} practice)\n${s.description}\nIncludes: ${s.highlights.join(", ")}.`)
   .join("\n\n")}
+
+# Campus: our learning management system (LMS)
+${site.name} has its own LMS called Campus, offered to universities, colleges, training providers and companies. Visitors can request a demo through the contact form ("Learning management (Campus)") or by email.
+Features:
+${bullet(campusFeatures.map((f) => `${f.title}: ${f.description}`))}
+LMS services we provide around Campus:
+${bullet(lmsServices.map((s) => `${s.title}: ${s.description}`))}
 
 # Staffing engagement models
 ${engagementModels

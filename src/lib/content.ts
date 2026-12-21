@@ -1,18 +1,23 @@
 import {
   BadgeCheck,
+  BookOpenCheck,
   BrainCircuit,
   BriefcaseBusiness,
   Building2,
+  ChartColumnIncreasing,
+  ClipboardCheck,
   ChartNoAxesCombined,
   Cloud,
   Compass,
   Crosshair,
   GraduationCap,
   Handshake,
+  KeyRound,
   Layers,
   ListChecks,
   Rocket,
   ShieldCheck,
+  Smartphone,
   UserCheck,
   UsersRound,
   type LucideIcon,
@@ -80,6 +85,14 @@ export const services: Service[] = [
     icon: GraduationCap,
     practice: "consulting",
     highlights: ["NSA CAE-CD / CO / R", "State approvals", "Curriculum mapping"],
+  },
+  {
+    title: "Learning management (LMS)",
+    description:
+      "Online learning on Campus, our own LMS: we set it up for your institution or team, move your existing courses across, and support your instructors and learners after launch.",
+    icon: BookOpenCheck,
+    practice: "consulting",
+    highlights: ["Campus LMS", "Course migration", "Training & support"],
   },
   {
     title: "Staff augmentation",
@@ -313,6 +326,52 @@ export const whyUs = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* Campus (our learning management platform)                           */
+/* ------------------------------------------------------------------ */
+
+export interface Feature {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+}
+
+export const campusFeatures: Feature[] = [
+  {
+    title: "Courses & content",
+    description: "Build courses from videos, documents and lessons, organised into modules learners move through at their own pace.",
+    icon: BookOpenCheck,
+  },
+  {
+    title: "Assessments & grading",
+    description: "Quizzes, assignments and exams with grading in one place, so instructors spend less time on paperwork.",
+    icon: ClipboardCheck,
+  },
+  {
+    title: "Progress & reports",
+    description: "See who is enrolled, who is falling behind and how each course is performing.",
+    icon: ChartColumnIncreasing,
+  },
+  {
+    title: "Roles & access",
+    description: "Separate views for admins, instructors and learners, with secure sign-in for every user.",
+    icon: KeyRound,
+  },
+  {
+    title: "Learn anywhere",
+    description: "Works in any modern browser on desktop, tablet or phone.",
+    icon: Smartphone,
+  },
+];
+
+/** What we do around the platform, in the order a typical rollout happens. */
+export const lmsServices = [
+  { title: "Setup & branding", description: "Campus configured with your name, logo, programmes and user roles." },
+  { title: "Course migration", description: "Your existing courses, materials and learner records moved across." },
+  { title: "Course design", description: "Help turning classroom material into engaging online courses." },
+  { title: "Training & support", description: "Onboarding for admins and instructors, and ongoing help after launch." },
+];
+
+/* ------------------------------------------------------------------ */
 /* Careers (open positions)                                            */
 /* ------------------------------------------------------------------ */
 
@@ -393,6 +452,7 @@ export const contactInterests = [
   "AI engineering",
   "Product development",
   "University accreditation",
+  "Learning management (Campus)",
   "Staff augmentation",
   "Dedicated team",
   "Direct hire",

@@ -13,6 +13,7 @@ const columns = [
       { label: "AI engineering", href: "/#services" },
       { label: "Product development", href: "/#services" },
       { label: "University accreditation", href: "/#services" },
+      { label: "Campus LMS", href: "/#campus" },
       { label: "Staff augmentation", href: "/#staffing" },
       { label: "Dedicated teams", href: "/#staffing" },
       { label: "Direct hire", href: "/#staffing" },
