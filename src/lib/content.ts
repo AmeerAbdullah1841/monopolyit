@@ -313,6 +313,78 @@ export const whyUs = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* Careers (open positions)                                            */
+/* ------------------------------------------------------------------ */
+
+export interface Job {
+  id: string;
+  title: string;
+  team: string;
+  icon: LucideIcon;
+  accent: "brand" | "sky";
+  location: string;
+  type: string;
+  experience: string;
+  summary: string;
+  responsibilities: string[];
+  requirements: string[];
+  skills: string[];
+}
+
+export const jobs: Job[] = [
+  {
+    id: "ai-engineer",
+    title: "AI Engineer",
+    team: "AI engineering",
+    icon: BrainCircuit,
+    accent: "brand",
+    location: "Remote",
+    type: "Full-time",
+    experience: "3+ years",
+    summary:
+      "Design and ship production LLM features for our clients: RAG over their own data, AI agents wired into real systems, and the evaluations and guardrails that keep them reliable.",
+    responsibilities: [
+      "Build LLM-powered features, RAG pipelines and agents from prototype to production.",
+      "Set up evaluations, guardrails and cost monitoring for every AI feature you ship.",
+      "Integrate AI services with client APIs, databases and cloud platforms.",
+      "Explain trade-offs clearly to client stakeholders and teammates.",
+    ],
+    requirements: [
+      "3+ years of software engineering, with at least 1 year shipping LLM or ML features.",
+      "Strong Python or TypeScript, and experience with REST APIs and cloud services.",
+      "Hands-on work with vector databases, embeddings and prompt design.",
+      "Clear written communication in English.",
+    ],
+    skills: ["Python", "TypeScript", "LLM APIs", "RAG", "Vector DBs", "AWS / Azure"],
+  },
+  {
+    id: "soc-analyst",
+    title: "SOC Analyst",
+    team: "Security & compliance",
+    icon: ShieldCheck,
+    accent: "sky",
+    location: "Remote",
+    type: "Full-time · Shift-based",
+    experience: "2+ years",
+    summary:
+      "Monitor, triage and respond to security events for our clients, turning alerts into clear incident reports and better detections.",
+    responsibilities: [
+      "Monitor SIEM and EDR alerts, then triage, investigate and escalate incidents.",
+      "Document incidents and write clear reports for technical and business readers.",
+      "Tune detection rules to cut false positives and close coverage gaps.",
+      "Support SOC 2 and ISO 27001 evidence collection and audits.",
+    ],
+    requirements: [
+      "2+ years in a SOC, incident response or security operations role.",
+      "Hands-on experience with a SIEM (e.g. Splunk, Microsoft Sentinel) and EDR tools.",
+      "Solid grasp of networking, Windows and Linux logs, and MITRE ATT&CK.",
+      "Security+, CySA+ or a similar certification is a plus.",
+    ],
+    skills: ["SIEM", "EDR", "Incident response", "MITRE ATT&CK", "Threat hunting", "Log analysis"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
 /* Contact form                                                        */
 /* ------------------------------------------------------------------ */
 

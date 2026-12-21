@@ -19,6 +19,7 @@ export const navItems = [
   { id: "staffing", label: "Staffing" },
   { id: "approach", label: "Approach" },
   { id: "mission", label: "Mission" },
+  { id: "careers", label: "Careers" },
   { id: "contact", label: "Contact" },
 ] as const;
 

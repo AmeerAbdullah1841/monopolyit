@@ -1,4 +1,5 @@
 import { Approach } from "@/components/sections/approach";
+import { Careers } from "@/components/sections/careers";
 import { Contact } from "@/components/sections/contact";
 import { Hero } from "@/components/sections/hero";
 import { Mission } from "@/components/sections/mission";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Staffing />
       <Approach />
       <Mission />
+      <Careers />
       <Contact />
     </>
   );

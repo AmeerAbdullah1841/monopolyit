@@ -1,4 +1,4 @@
-import { engagementModels, phases, principles, roles, services, technologies } from "@/lib/content";
+import { engagementModels, jobs, phases, principles, roles, services, technologies } from "@/lib/content";
 import { site } from "@/lib/site";
 
 /**
@@ -50,6 +50,15 @@ ${phases
 
 # Mission and goals
 ${principles.map((p) => `## ${p.title}\n${p.description}\n${bullet(p.points)}`).join("\n\n")}
+
+# Open positions (careers at ${site.name})
+The only way to apply is to email a CV to ${site.email} with the job title in the subject line. There is no application form or portal.
+${jobs
+  .map(
+    (j) =>
+      `## ${j.title} (${j.team}): ${j.location}, ${j.type}, ${j.experience}\n${j.summary}\nRequirements:\n${bullet(j.requirements)}`,
+  )
+  .join("\n\n")}
 
 # Roles we place
 ${roles.join(", ")}.
